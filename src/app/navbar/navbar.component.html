@@ -1,0 +1,91 @@
+<nav class="navbar sticky-top shadow-sm border-bottom bg-light">
+  <div class="container-fluid d-flex justify-content-between align-items-center py-2">
+    <!-- Logo -->
+    <a routerLink="/" class="d-flex align-items-center text-decoration-none">
+      <div class="logo-box me-2">
+        🍽️
+      </div>
+      <div class="d-none d-sm-block">
+        <h5 class="mb-0 fw-bold">FoodExpress</h5>
+        <small class="text-muted">Deliver happiness</small>
+      </div>
+    </a>
+
+    <!-- Location (Desktop) -->
+    <div class="d-none d-lg-flex align-items-center text-sm text-muted">
+      <i class="bi bi-geo-alt-fill me-2 text-primary"></i>
+      <div>
+        <div class="fw-medium">Deliver to</div>
+        <div>Current Location</div>
+      </div>
+    </div>
+
+    <!-- Search Bar (Desktop) -->
+    <div class="d-none d-md-flex flex-grow-1 mx-4">
+      <div class="input-group">
+        <span class="input-group-text bg-white border-end-0">
+          <i class="bi bi-search text-muted"></i>
+        </span>
+        <input type="text" class="form-control border-start-0" placeholder="Search for dishes, restaurants..." />
+      </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <div class="d-none d-md-flex align-items-center gap-3">
+      <ng-container *ngFor="let link of navLinks">
+        <a [routerLink]="link.href"
+           [ngClass]="{ 'text-primary border-bottom border-primary': isActive(link.href), 'text-dark': !isActive(link.href) }"
+           class="text-decoration-none fw-medium">
+          {{ link.label }}
+        </a>
+      </ng-container>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="d-flex align-items-center gap-2">
+      <!-- Cart -->
+      <a routerLink="/cart" class="position-relative btn btn-light btn-sm">
+        <i class="bi bi-cart"></i>
+        <span *ngIf="cartItemsCount > 0" class="badge bg-danger position-absolute top-0 end-0 translate-middle rounded-circle">
+          {{ cartItemsCount }}
+        </span>
+      </a>
+
+      <!-- Profile -->
+      <a routerLink="/profile" class="btn btn-light btn-sm">
+        <i class="bi bi-person"></i>
+      </a>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="btn btn-light btn-sm d-md-none" (click)="toggleMobileMenu()">
+        <i [class]="isMobileMenuOpen ? 'bi bi-x' : 'bi bi-list'"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Search -->
+  <div class="d-md-none px-3 pb-2">
+    <div class="input-group">
+      <span class="input-group-text bg-white border-end-0">
+        <i class="bi bi-search text-muted"></i>
+      </span>
+      <input type="text" class="form-control border-start-0" placeholder="Search for dishes..." />
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <div *ngIf="isMobileMenuOpen" class="d-md-none px-3 pb-3 border-top mt-2 pt-2">
+    <ng-container *ngFor="let link of navLinks">
+      <a [routerLink]="link.href"
+         (click)="closeMobileMenu()"
+         class="d-block py-2 text-decoration-none fw-medium"
+         [ngClass]="{ 'bg-primary text-white rounded': isActive(link.href), 'text-dark': !isActive(link.href) }">
+        {{ link.label }}
+      </a>
+    </ng-container>
+    <div class="d-flex align-items-center mt-2 text-muted">
+      <i class="bi bi-geo-alt-fill me-2 text-primary"></i>
+      <span>Current Location</span>
+    </div>
+  </div>
+</nav>

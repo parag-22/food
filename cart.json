@@ -1,0 +1,28 @@
+{
+  "cart": [
+    {
+      "id": 1,
+      "item": {
+        "id": 101,
+        "name": "Chicken Biryani",
+        "restaurant": "Spice Garden",
+        "category": "Main Course",
+        "price": 299,
+        "imageUrl": "biryani.jpg"
+      },
+      "quantity": 2
+    },
+    {
+      "id": 2,
+      "item": {
+        "id": 102,
+        "name": "Pizza",
+        "restaurant": "Italian delights",
+        "category": "Itallian",
+        "price": 149,
+        "imageUrl": "pizza.jpg"
+      },
+      "quantity": 1
+    }
+  ]
+}

@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { DeliveryService } from './delivery.service';
 import Delivery from './Delivery';
 import { Router } from '@angular/router';
-
+import { HttpClient } from '@angular/common/http';
+import { CartComponent } from './cart/cart.component';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -10,14 +11,9 @@ import { Router } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
+[x: string]: any;
   title = 'OnlineFoodDeliverySystem';
 
-  constructor(public deliveryState : DeliveryService, private router : Router) { }
 
-  deliveryList! : Delivery[];
-
-  goToDeliveryPage() {
-    this.router.navigate(['/delivery']);
-  }
 
 }

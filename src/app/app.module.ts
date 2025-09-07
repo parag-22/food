@@ -6,10 +6,14 @@ import { AppComponent } from './app.component';
 import { HomeComponent } from './home/home.component';
 import { CustomerComponent } from './customer/customer.component';
 import { MenuComponent } from './menu/menu.component';
-import { OrderComponent } from './order/order.component';
+import { OrdersComponent } from './order/order.component';
 import { DeliveryComponent } from './delivery/delivery.component';
 import { PaymentComponent } from './payment/payment.component';
 import { HttpClientModule } from '@angular/common/http';
+import { CartComponent } from './cart/cart.component';
+import { LucideAngularModule, ShoppingCart } from 'lucide-angular';
+import { NavbarComponent } from './navbar/navbar.component';
+
 
 @NgModule({
   declarations: [
@@ -17,14 +21,17 @@ import { HttpClientModule } from '@angular/common/http';
     HomeComponent,
     CustomerComponent,
     MenuComponent,
-    OrderComponent,
+    OrdersComponent,
     DeliveryComponent,
-    PaymentComponent
+    PaymentComponent,
+    CartComponent,
+    NavbarComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    HttpClientModule
+    HttpClientModule,
+     LucideAngularModule.pick({ ShoppingCart })
   ],
   providers: [],
   bootstrap: [AppComponent]
